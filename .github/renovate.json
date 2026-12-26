@@ -15,7 +15,14 @@
 	"prConcurrentLimit": 5,
 	"minimumReleaseAge": "7 days",
 	"minimumReleaseAgeBehaviour": "timestamp-required",
+	"minimumReleaseAgePackageManagerSync": true,
 	"internalChecksFilter": "strict",
+	"pinDigests": true,
+	"abandonmentThreshold": "1 year",
+	"rebaseWhen": "conflicted",
+	"suppressNotifications": ["prIgnoreNotification"],
+	"postUpdateOptions": ["pnpmDedupe", "yarnDedupeHighest"],
+	"addLabels": ["dependencies"],
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
 		"enabled": true,
@@ -52,9 +59,21 @@
 			"groupName": "dependencies (non-major)"
 		},
 		{
-			"description": "Keep internal/framework packages grouped and fast-tracked",
-			"matchDepNames": ["saykit", "@saykit/*", "unplugin-saykit"],
+			"description": "Fast-track internal Buape packages and Docker images",
+			"matchPackageNames": [
+				"@buape/*",
+				"**/buape/dockyard/**",
+				"ghcr.io/buape/*"
+			],
 			"minimumReleaseAge": "0 days",
+			"schedule": ["at any time"],
+			"groupName": "buape-internal"
+		},
+		{
+			"description": "Fast-track sayKit framework packages",
+			"matchPackageNames": ["saykit", "@saykit/*", "unplugin-saykit"],
+			"minimumReleaseAge": "0 days",
+			"schedule": ["at any time"],
 			"groupName": "sayKit"
 		}
 	]

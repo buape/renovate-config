@@ -1,0 +1,61 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"enabled": true,
+	"extends": [
+		":dependencyDashboard",
+		":ignoreModulesAndTests",
+		":semanticPrefixFixDepsChoreOthers",
+		"group:recommended",
+		"replacements:all",
+		"workarounds:all",
+		"helpers:disableTypesNodeMajor"
+	],
+	"timezone": "UTC",
+	"schedule": ["before 6am on Monday"],
+	"prConcurrentLimit": 5,
+	"minimumReleaseAge": "7 days",
+	"minimumReleaseAgeBehaviour": "timestamp-required",
+	"internalChecksFilter": "strict",
+	"osvVulnerabilityAlerts": true,
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"minimumReleaseAge": null,
+		"schedule": ["at any time"],
+		"automerge": false
+	},
+	"assigneesFromCodeOwners": true,
+	"automerge": true,
+	"automergeType": "pr",
+	"automergeStrategy": "squash",
+	"platformAutomerge": true,
+	"lockFileMaintenance": {
+		"enabled": true,
+		"schedule": ["before 6am on the first day of the month"]
+	},
+	"packageRules": [
+		{
+			"description": "Never automerge major updates and require a 14-day soak period",
+			"matchUpdateTypes": ["major"],
+			"minimumReleaseAge": "14 days",
+			"automerge": false
+		},
+		{
+			"description": "Group all non-major devDependencies into one weekly PR",
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+			"groupName": "devDependencies (non-major)"
+		},
+		{
+			"description": "Group all non-major production dependencies into one weekly PR",
+			"matchDepTypes": ["dependencies"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "dependencies (non-major)"
+		},
+		{
+			"description": "Keep internal/framework packages grouped and fast-tracked",
+			"matchDepNames": ["saykit", "@saykit/*", "unplugin-saykit"],
+			"minimumReleaseAge": "0 days",
+			"groupName": "sayKit"
+		}
+	]
+}
